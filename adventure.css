@@ -1,0 +1,93 @@
+/* Flashcard Fight - Adventure Layer styles [Merge 261125] */
+.adv-launcher { color: var(--accent-gold); font-weight: 700; }
+.adv-dot { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 4px; border-radius: 999px; background: #e11d48; color: #fff; font-size: 0.7rem; line-height: 18px; text-align: center; }
+.adv-mute { min-width: 36px; }
+/* [261126] compact: journal + D-day sit in the toolbar, header stays on one row */
+.adv-exam-pill { border-color: var(--accent-gold); color: var(--accent-gold); }
+.adv-exam-pill[hidden] { display: none; }
+.game-title { white-space: nowrap; }
+.adv-mute, .ff-lang-btn { padding: 4px 8px; min-height: 0; font-size: 0.78rem; }
+
+.adv-dialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow-y: auto; padding: 16px 18px; }
+.adv-dialog.adv-wide { width: min(760px, calc(100vw - 24px)); }
+.adv-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+.adv-tab { padding: 5px 10px; font-size: 0.82rem; }
+.adv-body.adv-playing > :not(#adv-game-area) { display: none; }
+.adv-tab[aria-selected="true"] { border-color: var(--accent-gold); color: var(--accent-gold); }
+.adv-body { display: flex; flex-direction: column; gap: 10px; color: var(--text-main); }
+.adv-muted { color: var(--text-muted); font-size: 0.82rem; line-height: 1.45; }
+.adv-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.adv-radar { width: 100%; max-width: 300px; height: auto; align-self: center; }
+.adv-stat-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; }
+.adv-affinity { justify-content: space-around; font-weight: 700; font-size: 0.85rem; }
+
+.adv-quest-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.adv-quest { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 12px; border: 1px solid var(--panel-border); border-radius: 10px; background: var(--surface-raised); }
+.adv-quest > div { flex: 1; }
+.adv-bar { height: 6px; margin-top: 6px; border-radius: 999px; background: var(--surface-deep); overflow: hidden; }
+.adv-bar span { display: block; height: 100%; background: var(--hp-green); }
+
+.adv-exam-form { display: flex; flex-direction: column; gap: 6px; }
+.adv-game-card { padding: 12px; border: 1px solid var(--panel-border); border-radius: 10px; background: var(--surface-raised); display: flex; flex-direction: column; gap: 8px; }
+.adv-game-card h3 { font-size: 1rem; }
+
+/* [261126] bigger tiles, full text (no clipping) */
+.adv-ruins { display: grid; grid-template-columns: repeat(var(--ruin-cols, 4), minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.adv-tile { min-height: 96px; height: auto; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--panel-border); background: linear-gradient(145deg, #2c3463, #171c36); color: #f8fafc; font-size: 0.86rem; line-height: 1.3; cursor: pointer; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; overflow: visible; text-overflow: clip; display: flex; align-items: center; justify-content: center; text-align: center; }
+.adv-ruins.lg .adv-tile { min-height: 112px; font-size: 0.8rem; }
+.adv-ruins.xl .adv-tile { min-height: 128px; font-size: 0.74rem; line-height: 1.25; }
+.adv-tile.open { background: #1c294d; border-color: #38e8ff; }
+.adv-tile.open.ans { border-color: var(--accent-gold); }
+.adv-tile.done { background: rgba(34, 197, 94, 0.2); border-color: var(--hp-green); color: var(--text-main); cursor: default; }
+.adv-tile.bad { background: rgba(239, 68, 68, 0.25); border-color: var(--hp-red); }
+
+.adv-bridge-q { font-weight: 800; font-size: 1rem; text-align: center; }
+.adv-bridge-wrap { position: relative; }
+.adv-bridge-wrap canvas { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--panel-border); }
+.adv-bridge-banner { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; border-radius: 12px; background: rgba(9, 11, 20, 0.82); color: #fecaca; }
+.adv-bridge-banner[hidden] { display: none; }
+.adv-lanes .btn { flex: 1; }
+
+.adv-result { padding: 12px; border-radius: 10px; border: 1px solid var(--panel-border); display: flex; flex-direction: column; gap: 8px; }
+.adv-result.win { border-color: var(--hp-green); }
+.adv-result.lose { border-color: var(--hp-red); }
+.adv-missed ul { margin: 6px 0 0 18px; font-size: 0.82rem; }
+
+/* Story dialogue overlay */
+.adv-dlg-layer { position: fixed; inset: 0; z-index: 1000; justify-content: center; display: flex; align-items: flex-end; padding: 16px; background: rgba(7, 9, 18, 0.72); backdrop-filter: blur(4px); }
+.adv-dlg-layer[hidden] { display: none; }
+.adv-dlg-box { width: 100%; max-width: 640px; padding: 14px; border-radius: 14px; border: 2px solid #a77bff; background: linear-gradient(180deg, #1b2240, #11162b); color: #f4f6ff; box-shadow: 0 0 18px rgba(167, 123, 255, 0.35); cursor: pointer; }
+.adv-dlg-row { display: flex; gap: 12px; align-items: flex-start; }
+.adv-dlg-portrait svg { width: 72px; height: 72px; display: block; }
+.adv-dlg-body { flex: 1; min-width: 0; }
+.adv-dlg-name { display: inline-block; margin-bottom: 6px; padding: 2px 10px; border-radius: 999px; background: rgba(167, 123, 255, 0.2); color: #d3bdff; font-size: 0.75rem; font-weight: 800; }
+.adv-dlg-text { min-height: 62px; line-height: 1.55; font-size: 0.92rem; }
+.adv-dlg-choices { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.adv-choice { text-align: left; justify-content: flex-start; white-space: normal; }
+.adv-dlg-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 0.75rem; color: #38e8ff; }
+
+@media (max-width: 520px) { .adv-ruins { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Language picker (i18n.js) */
+.ff-lang-picker { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(7, 9, 18, 0.86); backdrop-filter: blur(6px); }
+.ff-lang-box { width: min(380px, 100%); padding: 24px; border-radius: 16px; border: 2px solid var(--accent-gold); background: var(--panel-bg); color: var(--text-main); text-align: center; display: flex; flex-direction: column; gap: 14px; }
+.ff-lang-title { font-size: 1.4rem; font-weight: 800; }
+.ff-lang-options { display: flex; gap: 10px; }
+.ff-lang-options .btn { flex: 1; font-size: 1rem; padding: 12px; }
+.ff-lang-note { font-size: 0.75rem; color: var(--text-muted); }
+
+/* Chronicle (story) tab */
+.adv-chronicle { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.adv-chapter { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 12px; border: 1px solid var(--panel-border); border-radius: 10px; background: var(--surface-raised); }
+.adv-chapter.locked { opacity: 0.55; }
+.adv-dlg-portrait.is-boss { width: 72px; height: 72px; border-radius: 12px; background: #140c24; padding: 4px; }
+.adv-dlg-portrait.is-boss svg { width: 64px; height: 64px; }
+
+/* [261126] Korean glyphs have taller default line boxes; keep the same one-screen height as English */
+html[lang="ko"] #game-app .btn,
+html[lang="ko"] #game-app .level-badge,
+html[lang="ko"] #game-app .streak-badge,
+html[lang="ko"] #game-app h2,
+html[lang="ko"] #game-app h3,
+html[lang="ko"] #game-app label { line-height: 1.15; }
+.adv-toolbar-group { margin-left: auto; display: flex; gap: 6px; align-items: center; }

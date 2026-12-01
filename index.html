@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flashcard Fight - Battle Arena</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="adventure.css"><!-- [Merge 261126] -->
+</head>
+<body>
+  <div id="game-app">
+    <!-- Header with Game Title and Level Display -->
+    <header class="game-header">
+      <h1 class="game-title">⚔️ Flashcard Fight</h1>
+      <div class="header-stats">
+        <div class="streak-badge" id="streak-badge" title="Combo Streak">🔥 0 Streak</div>
+        <div class="level-badge" id="level-badge">Level 1</div>
+        <button type="button" class="btn theme-toggle" id="btn-theme-toggle" aria-label="Switch to light study theme" aria-pressed="false">☀️ Light</button>
+      </div>
+    </header>
+
+    <!-- Main Battle Arena -->
+    <main class="battle-arena">
+      <div class="battle-toolbar">
+        <div class="ruby-counter" id="ruby-counter" aria-label="Ruby balance"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h16l6 9-14 18L2 12z" fill="#e11d48" stroke="#881337" stroke-width="2"/><path d="M8 3l3 9 5 18 5-18 3-9M2 12h28" fill="none" stroke="#fda4af" stroke-width="2"/></svg><span id="ruby-balance">0</span></div>
+        <details class="cards-menu">
+          <summary class="cards-menu-summary btn">My Cards</summary>
+          <div class="cards-menu-content">
+            <div class="card-order-picker">
+              <label for="card-order-mode">Card order</label>
+              <select id="card-order-mode" class="manager-input">
+                <option value="shuffled-cycle" selected>Shuffled cycle</option>
+                <option value="ordered">Ordered</option>
+              </select>
+            </div>
+
+            <section class="deck-manager" aria-labelledby="deck-manager-title">
+              <div class="deck-manager-heading">
+                <h2 id="deck-manager-title">My Flashcards</h2>
+                <p>Create and organize cards by subject folder.</p>
+              </div>
+
+              <div class="deck-controls">
+                <label class="folder-select-label" for="active-folder-select">
+                  Subject folder
+                  <select id="active-folder-select" class="manager-input"></select>
+                </label>
+                <button type="button" class="btn" id="btn-new-folder">New folder</button>
+                <button type="button" class="btn" id="btn-rename-folder">Rename folder</button>
+              </div>
+
+              <form class="folder-editor" id="folder-editor-form" hidden>
+                <label for="folder-name-input" id="folder-name-label">Folder name</label>
+                <input type="text" id="folder-name-input" class="manager-input" maxlength="48" required />
+                <div class="manager-actions">
+                  <button type="submit" class="btn btn-attack" id="btn-save-folder">Create folder</button>
+                  <button type="button" class="btn" id="btn-cancel-folder">Cancel</button>
+                </div>
+              </form>
+
+              <form class="card-editor" id="card-editor-form">
+                <h3 id="card-editor-title">Add a card</h3>
+                <label for="manager-question-input">Question</label>
+                <textarea id="manager-question-input" class="manager-input" rows="2" maxlength="180" required></textarea>
+                <label for="manager-answer-input">Answer</label>
+                <input type="text" id="manager-answer-input" class="manager-input" maxlength="120" placeholder="Several accepted answers? Separate with |  e.g. color|colour" required />
+                <div class="manager-actions">
+                  <button type="submit" class="btn btn-attack" id="btn-save-card">Add card</button>
+                  <button type="button" class="btn" id="btn-cancel-card-edit" hidden>Cancel edit</button>
+                </div>
+              </form>
+
+              <div class="managed-card-heading">
+                <h3>Cards in this folder</h3>
+                <span id="folder-card-count"></span>
+              </div>
+              <ul class="managed-card-list" id="managed-card-list" aria-label="Cards in the selected folder"></ul>
+              <div class="manager-feedback" id="manager-feedback" role="status" aria-live="polite"></div>
+            </section>
+          </div>
+        </details>
+        <button type="button" class="btn import-launcher" id="btn-open-import">＋ Import JSON</button>
+        <button type="button" class="market-stand-button" id="btn-open-shop" aria-label="Open skin shop"><svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs><linearGradient id="standWood" x2="0" y2="1"><stop stop-color="#e7b779"/><stop offset="1" stop-color="#8a542c"/></linearGradient><linearGradient id="standRoof" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d8d5d2"/></linearGradient></defs>
+          <path d="M16 31 22 8h56l6 23z" fill="url(#standRoof)" stroke="#8b5a35" stroke-width="2"/><path d="m21 11 13-2-4 22H14zm25-2h12v22H43zm25 0 10 2 6 20H70z" fill="#d92332"/>
+          <path d="M13 30h74v8c0 7-11 7-11 0 0 7-12 7-12 0 0 7-12 7-12 0 0 7-12 7-12 0 0 7-12 7-12 0 0 7-15 7-15 0z" fill="url(#standRoof)" stroke="#9b6339" stroke-width="1.5"/><path d="M27 38v36m46-36v36" stroke="#8b5a35" stroke-width="4"/>
+          <path d="M12 70h76v8H12z" fill="#e0ac6d" stroke="#704323" stroke-width="2"/><path d="M16 78h68v17H16z" fill="url(#standWood)" stroke="#704323" stroke-width="2"/><path d="M20 82h60M20 87h60M20 92h60" stroke="#754725" stroke-opacity=".42"/><path d="M16 96h68M49 78v18" stroke="#704323" stroke-width="2"/><path d="m18 78 8-8m48 8 8-8" stroke="#f7d5a5" stroke-width="2"/>
+        </svg></button>
+      </div>
+      <!-- Pokémon-Style Battle Encounter Arena (T-19) -->
+      <section class="battle-scene" id="battle-scene" aria-label="Battle Scene">
+        <!-- Boss Area (Top-Right) -->
+        <div class="boss-zone">
+          <div class="boss-hud">
+            <div class="boss-header">
+              <span class="boss-title" id="boss-title">Inferno Drake</span>
+              <span class="boss-level-tag" id="boss-level-tag">Lvl 1</span>
+            </div>
+            <!-- Dynamic Boss Health Bar -->
+            <div class="health-bar-wrapper">
+              <div class="health-bar-track">
+                <div class="health-bar-fill" id="boss-hp-fill" style="width: 100%;"></div>
+              </div>
+              <div class="health-bar-label" id="boss-hp-text">30 / 30 HP</div>
+            </div>
+          </div>
+          <div class="boss-stage" id="boss-stage">
+            <!-- SVG Boss injected dynamically via app.js -->
+          </div>
+        </div>
+
+        <!-- Player Area (Bottom-Left) -->
+        <div class="player-zone">
+          <div class="player-stage" id="player-stage">
+            <!-- Base retro character back view ready for T-18 -->
+            <div class="player-character" id="player-character"></div>
+            <div class="battle-pedestal player-pedestal"></div>
+          </div>
+        </div>
+
+        <!-- Floating Damage Indicator Container -->
+        <div class="damage-fx-layer" id="damage-fx-layer" aria-hidden="true"></div>
+      </section>
+
+      <!-- Flashcard Battle Station (T-02) -->
+      <section class="card-arena" id="card-arena" aria-label="Flashcard Arena">
+        <div class="card-box" id="flashcard-box" data-card-skin="arcade">
+          <div class="card-meta">
+            <span class="card-counter" id="card-counter">Card 1 / 3</span>
+            <span class="card-hint">Type the answer to attack</span>
+          </div>
+          <div class="card-question-box" id="card-question-box">
+            <p class="card-question" id="card-question">Loading question...</p>
+          </div>
+          <div class="card-secondary-actions">
+            <button type="button" class="btn" id="btn-reveal-answer" aria-pressed="false">Reveal answer</button>
+          </div>
+          <form class="card-answer-form" id="answer-form" autocomplete="off">
+            <input
+              type="text"
+              id="answer-input"
+              class="answer-input"
+              placeholder="Type your answer here..."
+              required
+            />
+            <button type="submit" class="btn btn-attack" id="btn-submit-answer">⚔️ Attack</button>
+          </form>
+          <div class="battle-feedback" id="battle-feedback" aria-live="polite"></div>
+          <div class="card-navigation" aria-label="Flashcard navigation">
+            <button type="button" class="btn" id="btn-previous-card" aria-label="Go to previous card">← Previous</button>
+            <button type="button" class="btn" id="btn-next-card" aria-label="Skip to next card">Next →</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="import-dialog" id="shop-dialog" aria-labelledby="shop-title">
+      <div class="import-dialog-header"><h2 id="shop-title">Skin Shop · <span id="ruby-balance-shop">0</span> <svg class="ruby-icon" viewBox="0 0 32 32" aria-label="Rubies"><path d="M8 3h16l6 9-14 18L2 12z" fill="#e11d48" stroke="#881337" stroke-width="2"/><path d="M8 3l3 9 5 18 5-18 3-9M2 12h28" fill="none" stroke="#fda4af" stroke-width="2"/></svg></h2><button type="button" class="btn" id="btn-close-shop">×</button></div>
+      <div class="shop-items">
+        <article class="shop-skin-card" data-preview="arcade"><div class="shop-skin-preview" data-card-skin="arcade"><span class="shop-preview-kicker">FLASHCARD</span><strong>Study question</strong><span class="shop-preview-line"></span></div><div class="shop-skin-name"><span>Arcade</span><span class="shop-price">Free</span></div><button class="btn" data-shop-skin="arcade">Select</button></article>
+        <article class="shop-skin-card" data-preview="notebook"><div class="shop-skin-preview" data-card-skin="notebook"><span class="shop-preview-kicker">FLASHCARD</span><strong>Study question</strong><span class="shop-preview-line"></span></div><div class="shop-skin-name"><span>Notebook</span><span class="shop-price">Free</span></div><button class="btn" data-shop-skin="notebook">Select</button></article>
+        <article class="shop-skin-card" data-preview="cosmic"><div class="shop-skin-preview" data-card-skin="cosmic"><span class="shop-preview-kicker">FLASHCARD</span><strong>Study question</strong><span class="shop-preview-line"></span></div><div class="shop-skin-name"><span>Cosmic</span><span class="shop-price">8 <svg class="ruby-icon" viewBox="0 0 32 32" aria-label="Rubies"><path d="M8 3h16l6 9-14 18L2 12z" fill="#e11d48" stroke="#881337" stroke-width="2"/><path d="M8 3l3 9 5 18 5-18 3-9M2 12h28" fill="none" stroke="#fda4af" stroke-width="2"/></svg></span></div><button class="btn" data-shop-skin="cosmic">Buy</button></article>
+        <article class="shop-skin-card" data-preview="silver"><div class="shop-skin-preview" data-card-skin="silver"><span class="shop-preview-kicker">FLASHCARD</span><strong>Study question</strong><span class="shop-preview-line"></span></div><div class="shop-skin-name"><span>Metallic Silver</span><span class="shop-price">20 <svg class="ruby-icon" viewBox="0 0 32 32" aria-label="Rubies"><path d="M8 3h16l6 9-14 18L2 12z" fill="#e11d48" stroke="#881337" stroke-width="2"/><path d="M8 3l3 9 5 18 5-18 3-9M2 12h28" fill="none" stroke="#fda4af" stroke-width="2"/></svg></span></div><button class="btn" data-shop-skin="silver">Buy</button></article>
+        <article class="shop-skin-card" data-preview="gold"><div class="shop-skin-preview" data-card-skin="gold"><span class="shop-preview-kicker">FLASHCARD</span><strong>Study question</strong><span class="shop-preview-line"></span></div><div class="shop-skin-name"><span>Metallic Gold</span><span class="shop-price">120 <svg class="ruby-icon" viewBox="0 0 32 32" aria-label="Rubies"><path d="M8 3h16l6 9-14 18L2 12z" fill="#e11d48" stroke="#881337" stroke-width="2"/><path d="M8 3l3 9 5 18 5-18 3-9M2 12h28" fill="none" stroke="#fda4af" stroke-width="2"/></svg></span></div><button class="btn" data-shop-skin="gold">Buy</button></article>
+      </div><p id="shop-feedback" role="status"></p>
+      <section class="shop-others" aria-labelledby="shop-others-title"><h3 id="shop-others-title">Others</h3><div class="shop-items"><article class="shop-skin-card shop-reset-card"><div class="shop-skin-preview shop-reset-preview" data-card-skin="arcade" aria-hidden="true"><span>↻</span></div><div class="shop-skin-name"><span>Reset boss level</span><span class="shop-price">35 <svg class="ruby-icon" viewBox="0 0 32 32" aria-label="Rubies"><path d="M8 3h16l6 9-14 18L2 12z" fill="#e11d48" stroke="#881337" stroke-width="2"/><path d="M8 3l3 9 5 18 5-18 3-9M2 12h28" fill="none" stroke="#fda4af" stroke-width="2"/></svg></span></div><button class="btn" data-shop-action="reset-level">Buy</button></article></div></section>
+      <section class="shop-outfits" aria-labelledby="shop-outfits-title" style="margin-top: 18px;">
+        <h3 id="shop-outfits-title" style="font-size: 1rem; margin-bottom: 12px; color: var(--text-main);">Character Outfits</h3>
+        <div class="shop-items" id="shop-outfit-items">
+          <article class="shop-skin-card" data-outfit="scholar"><div class="shop-skin-preview shop-outfit-preview" id="preview-outfit-scholar"></div><div class="shop-skin-name"><span>Novice Scholar</span><span class="shop-price">Free</span></div><button class="btn" data-shop-outfit="scholar">Select</button></article>
+          <article class="shop-skin-card" data-outfit="mage"><div class="shop-skin-preview shop-outfit-preview" id="preview-outfit-mage"></div><div class="shop-skin-name"><span>Pixel Mage</span><span class="shop-price">15 <svg class="ruby-icon" viewBox="0 0 32 32" aria-label="Rubies"><path d="M8 3h16l6 9-14 18L2 12z" fill="#e11d48" stroke="#881337" stroke-width="2"/><path d="M8 3l3 9 5 18 5-18 3-9M2 12h28" fill="none" stroke="#fda4af" stroke-width="2"/></svg></span></div><button class="btn" data-shop-outfit="mage">Buy</button></article>
+          <article class="shop-skin-card" data-outfit="slayer"><div class="shop-skin-preview shop-outfit-preview" id="preview-outfit-slayer"></div><div class="shop-skin-name"><span>Dragon Slayer</span><span class="shop-price">35 <svg class="ruby-icon" viewBox="0 0 32 32" aria-label="Rubies"><path d="M8 3h16l6 9-14 18L2 12z" fill="#e11d48" stroke="#881337" stroke-width="2"/><path d="M8 3l3 9 5 18 5-18 3-9M2 12h28" fill="none" stroke="#fda4af" stroke-width="2"/></svg></span></div><button class="btn" data-shop-outfit="slayer">Buy</button></article>
+          <article class="shop-skin-card" data-outfit="cyber"><div class="shop-skin-preview shop-outfit-preview" id="preview-outfit-cyber"></div><div class="shop-skin-name"><span>Cyber Hero</span><span class="shop-price">70 <svg class="ruby-icon" viewBox="0 0 32 32" aria-label="Rubies"><path d="M8 3h16l6 9-14 18L2 12z" fill="#e11d48" stroke="#881337" stroke-width="2"/><path d="M8 3l3 9 5 18 5-18 3-9M2 12h28" fill="none" stroke="#fda4af" stroke-width="2"/></svg></span></div><button class="btn" data-shop-outfit="cyber">Buy</button></article>
+        </div>
+      </section>
+    </dialog>
+    <dialog class="import-dialog" id="import-dialog" aria-labelledby="import-dialog-title">
+      <div class="import-dialog-header">
+        <h2 id="import-dialog-title">Import flashcards</h2>
+        <button type="button" class="btn import-close-button" id="btn-close-import" aria-label="Close import menu">×</button>
+      </div>
+      <form class="import-form" id="import-form">
+        <label for="import-json-file">JSON file</label>
+        <input type="file" id="import-json-file" class="manager-input" accept=".json,application/json" required />
+
+        <label for="import-folder-select">Save cards to</label>
+        <select id="import-folder-select" class="manager-input" required></select>
+
+        <div class="import-new-folder-fields" id="import-new-folder-fields" hidden>
+          <label for="import-new-folder-name">New folder name</label>
+          <input type="text" id="import-new-folder-name" class="manager-input" maxlength="48" />
+        </div>
+
+        <div class="import-dialog-actions">
+          <button type="submit" class="btn btn-attack">Import cards</button>
+          <button type="button" class="btn" id="btn-cancel-import">Cancel</button>
+        </div>
+      </form>
+      <button type="button" class="btn import-copy-prompt" id="btn-copy-import-prompt">Copy generation prompt</button>
+      <p class="import-feedback" id="import-feedback" role="status" aria-live="polite"></p>
+    </dialog>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script src="i18n.js"></script><!-- [Merge 261126] English / 한국어 -->
+  <script src="story.js"></script><!-- [Merge 261126] story text (edit here) -->
+  <script src="adventure.js"></script><!-- [Merge 261126] story, stats, quests, mini-games -->
+</body>
+</html>
+
